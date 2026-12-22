@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<h1>Complaint #{{ t.pk }}</h1>
+<p>Bookmark this page to check for a reply.</p>
+<div class="card"><p>{{ t.text|linebreaksbr }}</p></div>
+<div class="card">{% if t.approved %}<h2><i data-lucide="check-circle"></i>Reply</h2><p>{{ t.draft|linebreaksbr }}</p>
+{% else %}<h2><i data-lucide="clock"></i>Waiting for staff review</h2>{% endif %}</div>
+{% endblock %}

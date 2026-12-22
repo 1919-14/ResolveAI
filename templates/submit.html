@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<h1>Raise a complaint</h1>
+<p>Say what happened and where. A staff member reviews every reply before you see it.</p>
+<form method="post" class="card">{% csrf_token %}{{ form.as_p }}
+<button><i data-lucide="send"></i>Send complaint</button></form>
+{% endblock %}

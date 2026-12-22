@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}
+<h1>Staff queue</h1>
+<p>{{ open }} open, <span class="alert">{{ overdue }} overdue</span>{% for c in by_category %}, {{ c.category }}: {{ c.n }}{% endfor %}</p>
+{% for t in tickets %}
+<div class="card"><a href="{% url 'review' t.pk %}">#{{ t.pk }} {{ t.text|truncatechars:90 }}</a>
+<div>{{ t.category }}, {{ t.priority }}, {% if t.approved %}replied{% else %}due {{ t.due_at|date:"d M, H:i" }}{% if t.due_at < now %} <span class="alert">overdue</span>{% endif %}{% endif %}
+{% if t.duplicate_of_id %}, possible duplicate of #{{ t.duplicate_of_id }}{% endif %}
+{% if t.needs_manual %}<span class="alert">needs manual triage</span>{% endif %}</div></div>
+{% empty %}<p>No complaints yet.</p>{% endfor %}
+{% endblock %}

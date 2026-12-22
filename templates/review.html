@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<h1>Review #{{ t.pk }}</h1>
+<div class="card">{{ t.text|linebreaksbr }}</div>
+<p><b>AI reason:</b> {{ t.reason|default:"Not available" }}<br>
+<b>Policies retrieved:</b> {{ t.sources|join:", "|default:"None" }}</p>
+{% if t.duplicate_of_id %}<p class="alert">Possibly the same issue as <a href="{% url 'review' t.duplicate_of_id %}">#{{ t.duplicate_of_id }}</a></p>{% endif %}
+<form method="post" class="card">{% csrf_token %}{{ form.as_p }}
+<button><i data-lucide="check"></i>Approve reply</button></form>
+{% endblock %}
